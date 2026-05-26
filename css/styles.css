@@ -1,0 +1,362 @@
+/* =========================================================
+   Tema personalizado — Bootstrap 5
+   Basado en el manual de marca: design.md
+   Tipografía: Proxima Soft → fallback Nunito
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* Brand colors */
+  --azul: #1A7AC8;
+  --verde-oscuro: #3E9B61;
+  --verde-claro: #45A662;
+  --naranja: #F07F44;
+  --gris: #616160;
+  --gris-claro: #B8B8B8;
+  --navbar-bg: #F2F2F2;
+  --footer-bg: #E8F2FA;
+
+  /* Bootstrap overrides */
+  --bs-primary: var(--azul);
+  --bs-primary-rgb: 26, 122, 200;
+  --bs-secondary: var(--gris);
+  --bs-secondary-rgb: 97, 97, 96;
+  --bs-success: var(--verde-oscuro);
+  --bs-success-rgb: 62, 155, 97;
+  --bs-warning: var(--naranja);
+  --bs-warning-rgb: 240, 127, 68;
+  --bs-body-font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bs-body-color: var(--gris);
+  --bs-navbar-height: 72px;
+}
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+.fw-extrabold { font-weight: 800; }
+.ls-wide { letter-spacing: 2px; }
+.text-green { color: var(--verde-claro); }
+.text-white-70 { color: rgba(255,255,255,0.7); }
+.bg-dark-blue { background-color: var(--azul); }
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+.navbar {
+  height: var(--bs-navbar-height);
+  background: var(--navbar-bg);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(45,45,45,0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn-accent {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: #d96a2e;
+  border-color: #d96a2e;
+  color: #fff;
+}
+
+.btn-outline-light {
+  border-color: rgba(255,255,255,0.3);
+}
+
+.btn-outline-light:hover {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: #fff;
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--bs-navbar-height);
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+    url('../images/hero.jpg.jpeg') center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(62,155,97,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(240,127,68,0.08) 0%, transparent 50%);
+}
+
+.hero-overline {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--verde-claro);
+  margin-bottom: 2rem;
+  animation: heroFade 0.8s 0.2s both;
+}
+
+.hero-lema {
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.92);
+  max-width: 800px;
+  animation: heroFade 0.8s 0.4s both;
+}
+
+.hero .btn {
+  animation: heroFade 0.8s 0.6s both;
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Sections
+   ========================================================= */
+.section {
+  padding: 100px 0;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--naranja);
+  margin-bottom: 0.75rem;
+}
+
+.section-tag--light {
+  color: var(--verde-claro);
+}
+
+/* =========================================================
+   Stats
+   ========================================================= */
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border-top: 4px solid var(--verde-oscuro);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   Pilares
+   ========================================================= */
+.pilar-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.pilar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  border-color: var(--verde-claro);
+}
+
+.pilar-icon {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.pilar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pilar-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.pilar-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--verde-claro);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Servicios
+   ========================================================= */
+.servicio-card {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.servicio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  border-color: var(--verde-oscuro);
+}
+
+.servicio-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   Logos
+   ========================================================= */
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.logo-item:hover {
+  border-color: var(--verde-oscuro);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.logo-item--sm {
+  height: 80px;
+  font-size: 0.7rem;
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.cta-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--azul) 0%, #0f3d66 100%);
+}
+
+/* =========================================================
+   Contacto
+   ========================================================= */
+.contacto-item {
+  padding: 1.5rem;
+  background: #fafafa;
+  border-radius: 12px;
+  border-left: 4px solid var(--verde-oscuro);
+}
+
+.contacto-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--naranja);
+  margin-bottom: 0.5rem;
+}
+
+.contacto-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.map-placeholder {
+  min-height: 300px;
+  background: #f0f0f0;
+  border: 2px dashed #dee2e6;
+  border-radius: 12px;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer {
+  background: var(--footer-bg);
+}
+
+.footer-brand {
+  text-decoration: none;
+}
+
+.footer-link {
+  color: var(--texto-oscuro);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--verde-oscuro);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 768px) {
+  :root {
+    --bs-navbar-height: 64px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .hero-lema {
+    font-size: 1rem;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .cta-section {
+    padding: 60px 0;
+  }
+}
