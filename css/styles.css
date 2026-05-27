@@ -250,18 +250,21 @@
   align-items: center;
   justify-content: center;
   height: 100px;
-  background: #fff;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--gris);
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+.logo-item--bordered {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.logo-item:hover {
+.logo-item--bordered:hover {
   border-color: var(--verde-oscuro);
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 }
