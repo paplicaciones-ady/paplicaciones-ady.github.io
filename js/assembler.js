@@ -1,5 +1,5 @@
 (function() {
-  document.addEventListener('DOMContentLoaded', function() {
+  cuandoListo(function() {
     var sections = ['navbar', 'hero', 'nosotros', 'pilares', 'servicios', 'clientes', 'certificaciones', 'cta', 'contactoCompact', 'contactoForm', 'footer'];
 
     sections.forEach(function(comp) {

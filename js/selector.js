@@ -1,5 +1,4 @@
 (function() {
-  var compKeys = Object.keys(COMPONENTES);
   var suppressChange = false;
   var lastComponent = null;
 
@@ -31,56 +30,59 @@
                .replace(/url\("images\//g, 'url("../images/');
   }
 
-  var tabsHtml = compKeys.map(function(key) {
-    return '<li class="nav-item" role="presentation">' +
-      '<button class="nav-link" id="tab-btn-' + key + '" data-bs-toggle="tab" data-bs-target="#tab-' + key + '" type="button" role="tab">' +
-      (tabTitles[key] || key) + '</button></li>';
-  }).join('');
-
-  var panesHtml = compKeys.map(function(key) {
-    var comp = COMPONENTES[key];
-    var variantKeys = Object.keys(comp);
-    var current = leerSeleccion(key) || 'default';
-
-    var variantsHtml = variantKeys.map(function(vk) {
-      var checked = vk === current ? 'checked' : '';
-      return '<div class="var-card">' +
-        '<div class="var-card-header d-flex align-items-center">' +
-        '<input class="form-check-input" type="checkbox" id="chk-' + key + '-' + vk + '" ' + checked +
-        ' data-comp="' + key + '" data-var="' + vk + '">' +
-        '<label class="form-check-label fw-semibold" for="chk-' + key + '-' + vk + '">' + (labels[vk] || vk) + '</label>' +
-        '</div>' +
-        '<div class="preview-frame">' + fixPaths(comp[vk]) + '</div>' +
-        '</div>';
+  cuandoListo(function() {
+    var compKeys = Object.keys(COMPONENTES);
+    var tabsHtml = compKeys.map(function(key) {
+      return '<li class="nav-item" role="presentation">' +
+        '<button class="nav-link" id="tab-btn-' + key + '" data-bs-toggle="tab" data-bs-target="#tab-' + key + '" type="button" role="tab">' +
+        (tabTitles[key] || key) + '</button></li>';
     }).join('');
 
-    return '<div class="tab-pane" id="tab-' + key + '" role="tabpanel">' + variantsHtml + '</div>';
-  }).join('');
+    var panesHtml = compKeys.map(function(key) {
+      var comp = COMPONENTES[key];
+      var variantKeys = Object.keys(comp);
+      var current = leerSeleccion(key) || 'default';
 
-  document.getElementById('component-tabs').innerHTML = tabsHtml;
-  document.getElementById('component-panes').innerHTML = panesHtml;
+      var variantsHtml = variantKeys.map(function(vk) {
+        var checked = vk === current ? 'checked' : '';
+        return '<div class="var-card">' +
+          '<div class="var-card-header d-flex align-items-center">' +
+          '<input class="form-check-input" type="checkbox" id="chk-' + key + '-' + vk + '" ' + checked +
+          ' data-comp="' + key + '" data-var="' + vk + '">' +
+          '<label class="form-check-label fw-semibold" for="chk-' + key + '-' + vk + '">' + (labels[vk] || vk) + '</label>' +
+          '</div>' +
+          '<div class="preview-frame">' + fixPaths(comp[vk]) + '</div>' +
+          '</div>';
+      }).join('');
 
-  var firstTab = new bootstrap.Tab(document.querySelector('#component-tabs .nav-link'));
-  firstTab.show();
+      return '<div class="tab-pane" id="tab-' + key + '" role="tabpanel">' + variantsHtml + '</div>';
+    }).join('');
 
-  document.getElementById('component-panes').addEventListener('change', function(e) {
-    if (suppressChange) return;
-    if (e.target.type === 'checkbox' && e.target.dataset.comp) {
-      var comp = e.target.dataset.comp;
-      var variant = e.target.dataset.var;
+    document.getElementById('component-tabs').innerHTML = tabsHtml;
+    document.getElementById('component-panes').innerHTML = panesHtml;
 
-      suppressChange = true;
-      document.querySelectorAll('[data-comp="' + comp + '"]').forEach(function(cb) {
-        if (cb !== e.target) cb.checked = false;
-      });
-      suppressChange = false;
+    var firstTab = new bootstrap.Tab(document.querySelector('#component-tabs .nav-link'));
+    firstTab.show();
 
-      if (e.target.checked) {
-        lastComponent = comp;
-        guardarSeleccion(comp, variant);
-        recargarPreview();
+    document.getElementById('component-panes').addEventListener('change', function(e) {
+      if (suppressChange) return;
+      if (e.target.type === 'checkbox' && e.target.dataset.comp) {
+        var comp = e.target.dataset.comp;
+        var variant = e.target.dataset.var;
+
+        suppressChange = true;
+        document.querySelectorAll('[data-comp="' + comp + '"]').forEach(function(cb) {
+          if (cb !== e.target) cb.checked = false;
+        });
+        suppressChange = false;
+
+        if (e.target.checked) {
+          lastComponent = comp;
+          guardarSeleccion(comp, variant);
+          recargarPreview();
+        }
       }
-    }
+    });
   });
 
   // --- Device + Zoom controls ---
