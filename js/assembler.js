@@ -9,7 +9,6 @@
       });
     });
 
-    if (typeof renderClientLogos === 'function') renderClientLogos();
     if (typeof animateCounters === 'function') animateCounters();
 
     var params = new URLSearchParams(window.location.search);

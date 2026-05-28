@@ -13,7 +13,6 @@
   --verde-claro: #45A662;
   --naranja: #F07F44;
   --gris: #616160;
-  --gris-claro: #B8B8B8;
   --navbar-bg: #F2F2F2;
   --footer-bg: #E8F2FA;
 
@@ -34,11 +33,7 @@
 /* =========================================================
    Utilities
    ========================================================= */
-.fw-extrabold { font-weight: 800; }
 .ls-wide { letter-spacing: 2px; }
-.text-green { color: var(--verde-claro); }
-.text-white-70 { color: rgba(255,255,255,0.7); }
-.bg-dark-blue { background-color: var(--azul); }
 
 /* =========================================================
    Navbar
@@ -57,19 +52,6 @@
 /* =========================================================
    Buttons
    ========================================================= */
-.btn-accent {
-  background: var(--naranja);
-  border-color: var(--naranja);
-  color: #fff;
-  font-weight: 600;
-}
-
-.btn-accent:hover {
-  background: #d96a2e;
-  border-color: #d96a2e;
-  color: #fff;
-}
-
 .btn-outline-light {
   border-color: rgba(255,255,255,0.3);
 }
@@ -93,61 +75,11 @@
   overflow: hidden;
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 80%, rgba(62,155,97,0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(240,127,68,0.08) 0%, transparent 50%);
-}
-
-.hero-overline {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  color: var(--verde-claro);
-  margin-bottom: 2rem;
-  animation: heroFade 0.8s 0.2s both;
-}
-
-.hero-lema {
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.7;
-  color: rgba(255,255,255,0.92);
-  max-width: 800px;
-  animation: heroFade 0.8s 0.4s both;
-}
-
-.hero .btn {
-  animation: heroFade 0.8s 0.6s both;
-}
-
-@keyframes heroFade {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 /* =========================================================
    Sections
    ========================================================= */
 .section {
   padding: 100px 0;
-}
-
-.section-tag {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--naranja);
-  margin-bottom: 0.75rem;
-}
-
-.section-tag--light {
-  color: var(--verde-claro);
 }
 
 /* =========================================================
@@ -169,14 +101,6 @@
   margin-bottom: 0.5rem;
 }
 
-.stat-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--gris);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
 /* =========================================================
    Pilares
    ========================================================= */
@@ -192,54 +116,6 @@
   transform: translateY(-6px);
   box-shadow: 0 12px 40px rgba(0,0,0,0.2);
   border-color: var(--verde-claro);
-}
-
-.pilar-icon {
-  font-size: 2rem;
-  margin-bottom: 1.25rem;
-}
-
-.pilar-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.pilar-list li {
-  position: relative;
-  padding-left: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: rgba(255,255,255,0.8);
-}
-
-.pilar-list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--verde-claro);
-  font-weight: 700;
-}
-
-/* =========================================================
-   Servicios
-   ========================================================= */
-.servicio-card {
-  background: #fff;
-  border: 1px solid #dee2e6;
-  border-radius: 12px;
-  padding: 2rem 1.5rem;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-
-.servicio-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-  border-color: var(--verde-oscuro);
-}
-
-.servicio-icon {
-  font-size: 2rem;
-  margin-bottom: 1rem;
 }
 
 /* =========================================================
@@ -272,49 +148,6 @@
 .logo-item--sm {
   height: 80px;
   font-size: 0.7rem;
-}
-
-/* =========================================================
-   CTA
-   ========================================================= */
-.cta-section {
-  padding: 100px 0;
-  background: linear-gradient(135deg, var(--azul) 0%, #0f3d66 100%);
-}
-
-/* =========================================================
-   Contacto
-   ========================================================= */
-.contacto-item {
-  padding: 1.5rem;
-  background: #fafafa;
-  border-radius: 12px;
-  border-left: 4px solid var(--verde-oscuro);
-}
-
-.contacto-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--naranja);
-  margin-bottom: 0.5rem;
-}
-
-.contacto-value {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #2d2d2d;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.map-placeholder {
-  min-height: 300px;
-  background: #f0f0f0;
-  border: 2px dashed #dee2e6;
-  border-radius: 12px;
 }
 
 /* =========================================================
@@ -351,15 +184,7 @@
     padding: 60px 0;
   }
 
-  .hero-lema {
-    font-size: 1rem;
-  }
-
   .stat-number {
     font-size: 2rem;
-  }
-
-  .cta-section {
-    padding: 60px 0;
   }
 }
