@@ -1,0 +1,29 @@
+# ===== Sistema operativo =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# ===== Editor / IDE =====
+.vscode/
+.idea/
+*.swp
+
+# ===== Registros y temporales =====
+*.log
+*.tmp
+.DS_Store
+
+# ===== Dependencias / compilados (por si se incorporan) =====
+node_modules/
+vendor/
+*.min.js.bak
+
+# ===== Entornos y secretos =====
+.env
+.env.*
+!.env.example
+
+# ===== Deploy (a definir con WordPress/hosting) =====
+/dist/
+/build/
